@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sahabat ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #fcf8f2;
+            color: #4a4a4a;
+            line-height: 1.6;
+            padding-bottom: 6rem; /* Jarak agar tidak tertutup player musik */
+        }
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        header h1 {
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .story-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            border: 1px solid #f0e6df;
+        }
+        .story-img-container {
+            width: 100%;
+            height: 380px;
+            background-color: #eaeaea;
+        }
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .story-content {
+            padding: 1.5rem;
+        }
+        .story-date {
+            font-size: 0.8rem;
+            color: #2575fc;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .story-title {
+            font-size: 1.3rem;
+            color: #2c2c2c;
+            margin-bottom: 0.75rem;
+        }
+        .story-text {
+            color: #616161;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+        
+        /* Gaya untuk Player Musik di Bawah Screen HP */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 999;
+            border: 1px solid rgba(37, 117, 252, 0.2);
+        }
+        .audio-player p {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #2575fc;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            color: #b5a49e;
+            font-size: 0.85rem;
+            border-top: 1px solid #f0e6df;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="audio-player">
+        <p>🎵 One Piece - Memories</p>
+        <audio src="memories.mp3.mp3" controls autoplay loop></audio>
+    </div>
+
+    <header>
+        <h1>    MY SAHABAT ✨</h1>
+        <p>DISINI SEMUA
+       <p>Kumpulan cerita, tawa, dan memori yang takkan terlupa.</p>
+    </header>
+
+    <div class="container">
+
+        <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (1) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">saling mengfoto</h2>
+                <p class="story-text">
+                    di foto ini kita saling foto berhadap hadapan aku mengfoto kamu kamu mengfoto aku
+                </p>
+            </div>
+        </div>
+
+         <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (2) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">foto bersama di j walk</h2>
+                <p class="story-text">
+                    disini sebenar nya aku dengan gaya asal asalan saja sih karna saat kamu mau mengambil foto aku tidak siap
+                </p>
+            </div>
+        </div>
+    </div>
+
+     <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (3) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">menggunakan kaca mata aku</h2>
+                <p class="story-text">
+                    kamu mencoba menggukana kacamata aku dan melihat bagaimana hasil ketika kamu menggunakan nya
+            </div>
+        </div>
+
+         <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (4) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">berfoto dengan gaya sedang mau berfoto</h2>
+                <p class="story-text">
+                    aku mengfoto kamu saat kamu ingin berfotodi hanphone kamu
+                </p>
+            </div>
+        </div>
+
+         <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (5) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">saling mengfoto</h2>
+                <p class="story-text">
+                    di foto ini kita saling foto berhadap hadapan aku mengfoto kamu kamu mengfoto aku
+                </p>
+            </div>
+        </div>
+
+         <div class="story-card">
+            <div class="story-img-container">
+                <img src="foto  (6) .jpeg" alt="Momen Kita" class="story-img">
+            </div>
+            <div class="story-content">
+                <div class="story-date">17 mei 2026</div>
+                <h2 class="story-title">foto bareng mirror di (j walk) j-city setelah ION </h2>
+                <p class="story-text">
+                    Tulis cerita kamu di sini! Ceritain kejadian lucu, obrolan random, atau hal konyol apa aja yang kalian lakuin pas foto ini diambil.
+                </p>
+            </div>
+        </div>
+
+    <footer>
+        <p>Created with ❤️ for my best friend</p>
+    </footer>
+
+</body>
+</html>
