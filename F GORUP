@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABANG ABANG SUKSES MEMORI | 3D Premium Edition</title>
+    <style>
+        /* --- CORE STYLES & RESET --- */
+        :root {
+            --primary: #050b18;     
+            --accent-1: #00f2fe;    /* Electric Cyan */
+            --accent-2: #4facfe;    /* Neon Blue */
+            --text-main: #f8fafc;
+            --text-sub: #cbd5e1;
+            --glass-bg: rgba(15, 23, 42, 0.75); /* Kaca gelap transparan */
+            --glass-border: rgba(0, 242, 254, 0.2);
+            --shadow-neon: 0 0 30px rgba(0, 242, 254, 0.35);
+            --anim-3d: 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            /* MENGGUNAKAN GAMBAR PILIHANMU SEBAGAI BACKGROUND UTAMA */
+            background: url('image_e32a14.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Lapisan Gelap Tipis di atas Background agar Bento Box tetap terlihat kontras */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 11, 24, 0.6); 
+            z-index: -1;
+        }
+
+        /* --- BENTO GRID LAYOUT --- */
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1000px;
+            perspective: 1500px; /* Efek kedalaman ruang 3D */
+            z-index: 1;
+        }
+
+        .bento-box {
+            background-color: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px); /* Efek blur kaca premium tembus pandang ke background */
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+        }
+
+        .bento-box:hover {
+            border: 1px solid rgba(0, 242, 254, 0.5);
+            box-shadow: var(--shadow-neon);
+            transform: translateY(-3px);
+        }
+
+        /* --- BOX 1: HEADER --- */
+        .area-header {
+            grid-column: 1 / -1;
+            text-align: center;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.15);
+        }
+
+        h1.logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; /* Mencegah warning kompatibilitas */
+            text-transform: uppercase;
+        }
+
+        p.tagline {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* --- BOX 2: ANIMASI 3D SLIDER (Sesuai Gambar VS Code kamu) --- */
+        .area-gallery {
+            grid-column: 1 / 3;
+            grid-row: 2 / 5;
+            height: 420px;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform var(--anim-3d);
+        }
+
+        /* Trigger Efek Animasi "Wah" saat tombol ditekan */
+        .area-gallery.flip-anim {
+            animation: cinematicFlip var(--anim-3d) forwards;
+        }
+
+        @keyframes cinematicFlip {
+            0% { transform: scale(1) rotateY(0deg); }
+            40% { transform: scale(0.8) rotateY(180deg); filter: brightness(0.4); }
+            100% { transform: scale(1) rotateY(360deg); filter: brightness(1); }
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: none;
+        }
+
+        .slide.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Kilatan Sinar Glossy saat hover foto */
+        .area-gallery::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -75%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+        .area-gallery:hover::after {
+            left: 125%;
+        }
+
+        /* --- BOX 3: STORY / ABOUT --- */
+        .area-about {
+            grid-column: 3 / 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .area-about h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-1);
+            letter-spacing: 1px;
+        }
+
+        .area-about p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- BOX 4: CAPTION DINAMIS --- */
+        .area-caption {
+            grid-column: 3 / 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            text-align: center;
+            border-left: 3px solid var(--accent-1);
+            background: rgba(0, 242, 254, 0.04);
+        }
+
+        #current-caption {
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #f1f5f9;
+            transition: all 0.4s ease;
+        }
+
+        .text-animate {
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+        }
+
+        /* --- BOX 5: NAVIGASI TOMBOL NEO --- */
+        .area-controls {
+            grid-column: 3 / 5;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .control-btn {
+            flex: 1;
+            background: #0f172a;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 18px;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .control-btn:hover::before {
+            opacity: 1;
+        }
+
+        .control-btn:hover {
+            color: #050b18;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        /* --- RESPONSIVE UNTUK HP --- */
+        @media (max-width: 768px) {
+            .bento-container { grid-template-columns: 1fr; gap: 1rem; }
+            .area-header, .area-gallery, .area-about, .area-caption, .area-controls { grid-column: 1 / -1; }
+            .area-gallery { height: 340px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bento-container">
+
+        <header class="bento-box area-header">
+            <h1 class="logo">𝓕 GROUP</h1>
+            <p class="tagline">ABANG ABANG SUKSES.</p>
+        </header>
+
+        <div class="bento-box area-gallery" id="gallery-container">
+            <div class="slide active"><img src="1 (1).jpeg" alt="Foto 1"></div>
+            <div class="slide"><img src="1 (2).jpeg" alt="Foto 2"></div>
+            <div class="slide"><img src="1 (3).jpeg" alt="Foto 3"></div>
+            <div class="slide"><img src="1 (4).jpeg" alt="Foto 4"></div>
+            <div class="slide"><img src="1 (5).jpeg" alt="Foto 5"></div>
+            <div class="slide"><img src="1 (6).jpeg" alt="Foto 6"></div>
+            <div class="slide"><img src="1 (7).jpeg" alt="Foto 7"></div>
+            <div class="slide"><img src="1 (8).jpeg" alt="Foto 8"></div>
+            <div class="slide"><img src="1 (9).jpeg" alt="Foto 9"></div>
+            <div class="slide"><img src="1 (10).jpeg" alt="Foto 10"></div>
+            <div class="slide"><img src="1 (11).jpeg" alt="Foto 11"></div>
+            <div class="slide"><img src="1 (12).jpeg" alt="Foto 12"></div>
+            <div class="slide"><img src="1 (13).jpeg" alt="Foto 13"></div>
+            <div class="slide"><img src="1 (14).jpeg" alt="Foto 14"></div>
+            <div class="slide"><img src="1 (15).jpeg" alt="Foto 15"></div>
+            <div class="slide"><img src="1 (16).jpeg" alt="Foto 16"></div>
+            <div class="slide"><img src="1 (17).jpeg" alt="Foto 17"></div>
+            <div class="slide"><img src="1 (18).jpeg" alt="Foto 18"></div>
+            <div class="slide"><img src="1 (19).jpeg" alt="Foto 19"></div>
+            <div class="slide"><img src="1 (20).jpeg" alt="Foto 20"></div>
+            <div class="slide"><img src="1 (21).jpeg" alt="Foto 21"></div>
+            <div class="slide"><img src="1 (22).jpeg" alt="Foto 22"></div>
+        </div>
+
+        <aside class="bento-box area-about">
+            <h2>The Crew Squad</h2>
+            <p>Sama kayak gambar background kita, isi tongkrongan emang hobi adu mulut dan berdebat kayak ayam ama iguana. Tapi di balik keributan itu, kita selalu satu jalan dan saling dukung.</p>
+        </aside>
+
+        <div class="bento-box area-caption">
+            <p id="current-caption">"Memori ke-1: Awal mula cerita kita semua dimulai..."</p>
+        </div>
+
+        <div class="bento-box area-controls">
+            <button class="control-btn" onclick="prevSlide()">PREV</button>
+            <button class="control-btn" onclick="nextSlide()">NEXT</button>
+        </div>
+
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const captionText = document.getElementById('current-caption');
+        const galleryContainer = document.getElementById('gallery-container');
+        let currentIndex = 0;
+
+        const captions = [
+            "\"Memori ke-1: Awal mula cerita kita semua dimulai...\"",
+            "\"Memori ke-2: Momen seru pas lagi di jalan bareng.\"",
+            "\"Memori ke-3: Solid tanpa batas, susah senang bareng terus.\"",
+            "\"Memori ke-4: Sesi nongkrong wajib sampai lupa waktu.\"",
+            "\"Memori ke-5: Kilas balik momen kocak hari itu.\"",
+            "\"Memori ke-6: Tertawa lepas bareng kawan sejati.\"",
+            "\"Memori ke-7: Yang ini momen yang ga bakal terlupakan.\"",
+            "\"Memori ke-8: Kompak terus bro, jangan sampai pecah.\"",
+            "\"Memori ke-9: Cerita konyol di balik foto ini.\"",
+            "\"Memori ke-10: Setia kawan nomor satu!\"",
+            "\"Memori ke-11: Petualangan acak yang berujung seru.\"",
+            "\"Memori ke-12: Muka-muka capek tapi aslinya bahagia.\"",
+            "\"Memori ke-13: Tempat biasa, circle yang sama.\"",
+            "\"Memori ke-14: Brotherhood sejati sampai tua.\"",
+            "\"Memori ke-15: Momen mahal yang ga bisa dibeli pakai uang.\"",
+            "\"Memori ke-16: Kilas balik keseruan bareng squad.\"",
+            "\"Memori ke-17: Tetap solid walau badai menerpa.\"",
+            "\"Memori ke-18: Obrolan random tengah malam pas nge-chill.\"",
+            "\"Memori ke-19: Kawan lama yang udah kayak saudara kandung.\"",
+            "\"Memori ke-20: Momen seru kita selanjutnya...\"",
+            "\"Memori ke-21: Menolak lupa keseruan hari ini.\"",
+            "\"Memori ke-22: Sampai tua, kita bakal tetap jadi sahabat terbaik!\""
+        ];
+
+        function updateSlider(index) {
+            galleryContainer.classList.add('flip-anim');
+            captionText.classList.add('text-animate');
+
+            setTimeout(() => {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = index;
+                slides[currentIndex].classList.add('active');
+                captionText.innerText = captions[currentIndex];
+            }, 350);
+
+            setTimeout(() => {
+                galleryContainer.classList.remove('flip-anim');
+                captionText.classList.remove('text-animate');
+            }, 800); 
+        }
+
+        function nextSlide() {
+            let nextIndex = (currentIndex + 1) % slides.length;
+            updateSlider(nextIndex);
+        }
+
+        function prevSlide() {
+            let prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateSlider(prevIndex);
+        }
+    </script>
+</body>
+</html>
